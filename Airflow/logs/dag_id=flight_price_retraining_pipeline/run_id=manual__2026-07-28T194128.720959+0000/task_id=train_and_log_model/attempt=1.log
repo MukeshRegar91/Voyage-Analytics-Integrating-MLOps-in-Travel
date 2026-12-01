@@ -1,0 +1,68 @@
+[2026-07-28T19:41:40.153+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-28T19:41:40.175+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_price_retraining_pipeline.train_and_log_model manual__2026-07-28T19:41:28.720959+00:00 [queued]>
+[2026-07-28T19:41:40.189+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_price_retraining_pipeline.train_and_log_model manual__2026-07-28T19:41:28.720959+00:00 [queued]>
+[2026-07-28T19:41:40.193+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 1
+[2026-07-28T19:41:40.213+0000] {taskinstance.py:2889} INFO - Executing <Task(_PythonDecoratedOperator): train_and_log_model> on 2026-07-28 19:41:28.720959+00:00
+[2026-07-28T19:41:40.227+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=660) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-28T19:41:40.230+0000] {standard_task_runner.py:72} INFO - Started process 662 to run task
+[2026-07-28T19:41:40.226+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'flight_price_retraining_pipeline', 'train_and_log_model', 'manual__2026-07-28T19:41:28.720959+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/flight_price_retraining_dag.py', '--cfg-path', '/tmp/tmpo78xtzox']
+[2026-07-28T19:41:40.233+0000] {standard_task_runner.py:105} INFO - Job 10: Subtask train_and_log_model
+[2026-07-28T19:41:40.331+0000] {task_command.py:467} INFO - Running <TaskInstance: flight_price_retraining_pipeline.train_and_log_model manual__2026-07-28T19:41:28.720959+00:00 [running]> on host b4867fcc29ef
+[2026-07-28T19:41:40.472+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='flight_price_retraining_pipeline' AIRFLOW_CTX_TASK_ID='train_and_log_model' AIRFLOW_CTX_EXECUTION_DATE='2026-07-28T19:41:28.720959+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-28T19:41:28.720959+00:00'
+[2026-07-28T19:41:40.475+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-28T19:41:45.611+0000] {logging_mixin.py:190} WARNING - 2026/07/28 19:41:45 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-07-28T19:41:45.616+0000] {logging_mixin.py:190} WARNING - 2026/07/28 19:41:45 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git branch is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-07-28T19:41:45.620+0000] {logging_mixin.py:190} WARNING - 2026/07/28 19:41:45 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git repository URL is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-07-28T19:42:02.102+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/sklearn/ensemble/_base.py:174 UserWarning: Loky-backed parallel loops cannot be called in a multiprocessing, setting n_jobs=1
+[2026-07-28T19:43:38.033+0000] {logging_mixin.py:190} INFO - Retrained model -> R2=1.000000  MAE=0.0000  RMSE=0.0000
+[2026-07-28T19:43:38.193+0000] {python.py:240} INFO - Done. Returned value was: {'r2_score': 1.0, 'mae': 3.2513436244742643e-12, 'rmse': 4.6512257233284785e-12}
+[2026-07-28T19:43:38.241+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-28T19:43:38.244+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=flight_price_retraining_pipeline, task_id=train_and_log_model, run_id=manual__2026-07-28T19:41:28.720959+00:00, execution_date=20260728T194128, start_date=20260728T194140, end_date=20260728T194338
+[2026-07-28T19:43:38.301+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-28T19:43:38.336+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-07-28T19:43:38.341+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

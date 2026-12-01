@@ -1,0 +1,72 @@
+# Kubernetes manifest for the Flight Price Prediction API.
+#
+# This defines TWO things in one file (separated by "---"):
+#   1. Deployment -- runs 3 replicas (copies) of the flight-price-api container,
+#      giving the API scalability and resilience (if one pod crashes, Kubernetes
+#      automatically restarts it; traffic is spread across all healthy replicas).
+#   2. Service     -- gives those 3 replicas a single, stable network address
+#      (localhost:5000) to be reached at, regardless of which replica actually
+#      handles a given request.
+#
+# This uses Docker Desktop's built-in Kubernetes (Settings -> Kubernetes ->
+# Enable Kubernetes), which shares the same local Docker image store -- so the
+# `flight-price-api:latest` image already built earlier can be used directly,
+# with no need to push it to an external registry first.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flight-price-api-deployment
+  labels:
+    app: flight-price-api
+spec:
+  replicas: 3   # 3 copies of the API running simultaneously, for scalability
+  selector:
+    matchLabels:
+      app: flight-price-api
+  template:
+    metadata:
+      labels:
+        app: flight-price-api
+    spec:
+      containers:
+        - name: flight-price-api
+          image: flight-price-api:latest
+          imagePullPolicy: IfNotPresent   # use the local image already built via `docker build`, don't try to pull from a registry
+          ports:
+            - containerPort: 5000
+          # Kubernetes uses these to know if a pod is alive and ready for traffic,
+          # reusing the same /health endpoint already built into the Flask app.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: flight-price-api-service
+spec:
+  type: LoadBalancer   # Docker Desktop's Kubernetes maps this to localhost automatically
+  selector:
+    app: flight-price-api
+  ports:
+    - port: 5000        # the port callers use (http://localhost:5000)
+      targetPort: 5000  # the port the container actually listens on

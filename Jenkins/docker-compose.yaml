@@ -1,0 +1,32 @@
+# Runs Jenkins in Docker, with access to the HOST's Docker engine so its
+# pipeline can build/run Docker images (needed to containerize the Flask API
+# as part of the CI/CD pipeline).
+#
+# Folder layout expected (create this "Jenkins" folder as a SIBLING of
+# "ML Model", "EDA", and "Airflow", inside "model building"):
+#   model building/
+#     Jenkins/
+#       Dockerfile
+#       docker-compose.yaml     <- this file
+#
+# Note: uses port 8081 (not 8080) since Airflow already uses 8080.
+
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    user: root  # Needed so Jenkins can access the mounted Docker socket below --
+                # avoids a group-ID mismatch between the container and the host's
+                # Docker Desktop engine that would otherwise cause a permission error.
+    ports:
+      - "8081:8080"   # Jenkins web UI -> http://localhost:8081
+      - "50000:50000" # Jenkins agent communication port
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      # Mount the Docker socket so Jenkins (running docker CLI) can talk to
+      # the host's Docker Desktop engine and build/run images there.
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

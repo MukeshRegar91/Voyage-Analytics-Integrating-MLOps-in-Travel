@@ -1,0 +1,18 @@
+[2026-07-28T19:53:46.180+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-28T19:53:46.200+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_price_retraining_pipeline.preprocess_data manual__2026-07-28T19:53:39.291209+00:00 [queued]>
+[2026-07-28T19:53:46.212+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_price_retraining_pipeline.preprocess_data manual__2026-07-28T19:53:39.291209+00:00 [queued]>
+[2026-07-28T19:53:46.214+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 1
+[2026-07-28T19:53:46.231+0000] {taskinstance.py:2889} INFO - Executing <Task(_PythonDecoratedOperator): preprocess_data> on 2026-07-28 19:53:39.291209+00:00
+[2026-07-28T19:53:46.247+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=226) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-28T19:53:46.245+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'flight_price_retraining_pipeline', 'preprocess_data', 'manual__2026-07-28T19:53:39.291209+00:00', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/flight_price_retraining_dag.py', '--cfg-path', '/tmp/tmpotzs1cjk']
+[2026-07-28T19:53:46.250+0000] {standard_task_runner.py:72} INFO - Started process 235 to run task
+[2026-07-28T19:53:46.251+0000] {standard_task_runner.py:105} INFO - Job 16: Subtask preprocess_data
+[2026-07-28T19:53:46.364+0000] {task_command.py:467} INFO - Running <TaskInstance: flight_price_retraining_pipeline.preprocess_data manual__2026-07-28T19:53:39.291209+00:00 [running]> on host b4867fcc29ef
+[2026-07-28T19:53:46.496+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='flight_price_retraining_pipeline' AIRFLOW_CTX_TASK_ID='preprocess_data' AIRFLOW_CTX_EXECUTION_DATE='2026-07-28T19:53:39.291209+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-28T19:53:39.291209+00:00'
+[2026-07-28T19:53:46.499+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-28T19:53:49.844+0000] {python.py:240} INFO - Done. Returned value was: {'rows_train': 217510, 'rows_test': 54378}
+[2026-07-28T19:53:49.887+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-28T19:53:49.890+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=flight_price_retraining_pipeline, task_id=preprocess_data, run_id=manual__2026-07-28T19:53:39.291209+00:00, execution_date=20260728T195339, start_date=20260728T195346, end_date=20260728T195349
+[2026-07-28T19:53:49.965+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-28T19:53:50.008+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-07-28T19:53:50.014+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
