@@ -1,0 +1,17 @@
+# Python build/runtime artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Runtime output (retain existing model artifacts needed for demos)
+Airflow/logs/
+*.log
+mlruns/
+mlartifacts/
+.DS_Store
+Thumbs.db
