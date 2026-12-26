@@ -1,5 +1,24 @@
-# Voyage Analytics: Integrating MLOps in Travel
+# Voyage Analytics | Travel Analytics & MLOps
 
+A travel-platform capstone combining exploratory analysis, hotel recommendations and flight-price modeling with a demonstration of reusable ML deployment workflows.
+
+**Python · Pandas · Scikit-learn · Flask · Streamlit · Docker · Kubernetes · Airflow · MLflow**
+
+## Explore the project
+| Resource | Purpose |
+| --- | --- |
+| [Combined EDA](Capstone%20Combined%20EDA.ipynb) | Flights, hotels and user data exploration (​contributor credits inside notebook) |
+| [Recommendation notebook](Project_of_Recommendation_model.ipynb) | Hotel recommendations |
+| [Flight price model](project_of_flight_price_regression_model_clean.py) | Regression experimentation |
+| [Deployment demo](Voyage_Analytics_MLOps_Complete_Demo.ipynb) | Application and MLOps walkthrough |
+| [Application and API](ML%20Model/) | Streamlit, Flask and model artifacts |
+| [Airflow pipeline](Airflow/dags/flight_price_retraining_dag.py) | Scheduled retraining demonstration |
+| [Container and orchestration assets](Kubernetes/) | Kubernetes service and deployment |
+
+## Reproduction notes
+The notebooks were developed with locally supplied travel datasets. Supply the original permitted data, configure local paths and dependencies, and follow the demonstration notebook. Deployment assets and committed model artifacts are prototypes; no live hosted service or production readiness is claimed. Only load trusted serialized artifacts. Runtime logs and caches are excluded from version control.
+
+## Technical documentation
 **Productionization of ML Systems**
 
 Voyage Analytics is a travel-focused machine learning portfolio project that combines three different ML use cases into one end-to-end solution:
